@@ -6,7 +6,7 @@ import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "About Diboruwa | Delivery for hard-to-reach communities",
+  title: "About Us",
   description:
     "Learn how Diboruwa's experience in conventional ground delivery informs its work to develop drone delivery for hard-to-reach communities.",
 };

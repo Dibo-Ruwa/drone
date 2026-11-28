@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/legal-page";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Diboruwa",
+  title: "Terms of Service",
   description:
     "Terms governing Diboruwa's delivery and logistics services, including drone-enabled delivery, and related websites, forms, and communications.",
 };

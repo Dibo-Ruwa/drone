@@ -6,7 +6,7 @@ import SiteHeader from "@/components/site-header";
 import { careerRoles } from "@/lib/career-roles";
 
 export const metadata: Metadata = {
-  title: "Careers | Diboruwa Drone Delivery",
+  title: "Careers",
   description:
     "Discover Diboruwa's story, mission, and vision, and explore drone pilot, engineering, and internship opportunities.",
 };

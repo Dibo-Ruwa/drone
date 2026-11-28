@@ -25,8 +25,8 @@ export async function generateMetadata({
 
   return {
     title: role
-      ? `Apply: ${role.title} | Diboruwa Careers`
-      : "Application not found | Diboruwa Careers",
+      ? `Apply: ${role.title}`
+      : "Application Not Found",
   };
 }
 

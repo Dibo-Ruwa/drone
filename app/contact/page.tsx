@@ -5,7 +5,7 @@ import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Contact Diboruwa | Talk about delivery",
+  title: "Contact",
   description:
     "Contact Diboruwa about drone delivery, service areas, and the needs of your organization.",
 };
