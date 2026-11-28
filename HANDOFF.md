@@ -124,11 +124,11 @@ Last checked: 2026-11-28
 - `yarn tsc --noEmit`: Passed after the security changes.
 - Local browser check: `/privacy` returned HTTP 200 with CSP and HSTS headers; browser reload had no console or page errors.
 - Honeypot probes to both submission APIs returned the expected HTTP 400 before persistence or email.
-- Security hardening commit `5cb27b0` was pushed to `Dibo-Ruwa/diboruwa` `main`; the previous `main` is preserved on `backup-before-drone-replacement-2026-11-28`. Vercel deployment status has not been verified.
+- Security hardening and handoff commits are pushed to `Dibo-Ruwa/drone/main` (latest `64f3f68`). The former `Dibo-Ruwa/diboruwa/main` is preserved on `backup-before-drone-replacement-2026-11-28`. Vercel project `rebrand` still needs its Git connection switched to `Dibo-Ruwa/drone`; deployment status has not been verified.
 - `npm run build`: Passed on commit `eeecdb3` in an isolated worktree to avoid the active development server's `.next` directory; the previous `.next/trace` `EPERM` did not recur.
 - `npm run lint`: Existing script uses `next lint`, which is deprecated and prompted for interactive ESLint setup. No project ESLint configuration was completed; lint validation remains pending.
 - Automated tests: No project test files or test script are present.
-- Repository: This local worktree originated from `Dibo-Ruwa/drone`; its `diboruwa` remote points to the Vercel-connected `Dibo-Ruwa/diboruwa`, and local `main` tracks `diboruwa/main`. `origin` still points to `Dibo-Ruwa/drone`.
+- Repository: This local worktree originated from `Dibo-Ruwa/drone`; local `main` tracks `origin/main` on `Dibo-Ruwa/drone`. The `diboruwa` remote remains configured for the previous Vercel-connected repository.
 
 ## Known Gaps and Risks
 
@@ -143,6 +143,7 @@ Last checked: 2026-11-28
 9. Obtain Nigerian legal review of the Privacy Policy and Terms of Service before public launch.
 10. Verify build while active development servers are stopped.
 11. Add production deployment configuration and environment documentation.
+12. Switch Vercel project `rebrand` from `Dibo-Ruwa/diboruwa` to `Dibo-Ruwa/drone` and verify the resulting deployment.
 
 ## Image Assets
 
