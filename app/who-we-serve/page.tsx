@@ -7,7 +7,7 @@ import SiteHeader from "@/components/site-header";
 import { audiences } from "@/lib/audiences";
 
 export const metadata: Metadata = {
-  title: "Who We Serve | Diboruwa Drone Delivery",
+  title: "Who We Serve",
   description:
     "Diboruwa is developing drone delivery for hard-to-reach communities and the people and businesses serving them, from clinics and aid groups to shops and restaurants.",
 };

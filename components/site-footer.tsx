@@ -12,10 +12,6 @@ export default function SiteFooter() {
           <p>
             Delivery for communities, organizations, and local businesses.
           </p>
-          <div className="footer-social">
-            <h2>Follow us</h2>
-            <SocialLinks className="footer-social-links" />
-          </div>
         </div>
         <div className="footer-column">
           <h2>Explore</h2>
@@ -37,6 +33,12 @@ export default function SiteFooter() {
             Organizations and local businesses can share their delivery needs
             through our early-access waitlist.
           </p>
+        </div>
+        <div className="footer-social">
+          <div className="footer-social-follow">
+            <h2>Follow us</h2>
+            <SocialLinks className="footer-social-links" />
+          </div>
           <a className="footer-back-top" href="#main-content">
             Back to top <span aria-hidden="true">↑</span>
           </a>

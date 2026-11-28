@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/legal-page";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Diboruwa",
+  title: "Privacy Policy",
   description:
     "Learn how Diboruwa Home Services handles personal information across its delivery and logistics services, website, and business operations.",
 };

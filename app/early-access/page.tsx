@@ -5,7 +5,7 @@ import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Get Early Access | Diboruwa Drone Delivery",
+  title: "Get Early Access",
   description:
     "Join the Diboruwa early-access waitlist for organizations and businesses exploring drone delivery for hard-to-reach communities.",
 };

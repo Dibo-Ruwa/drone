@@ -23,11 +23,11 @@ export async function generateMetadata({
   const role = getCareerRole(slug);
 
   if (!role) {
-    return { title: "Role not found | Diboruwa Careers" };
+    return { title: "Role Not Found" };
   }
 
   return {
-    title: `${role.title} | Diboruwa Careers`,
+    title: `${role.title} | Careers`,
     description: role.summary,
   };
 }

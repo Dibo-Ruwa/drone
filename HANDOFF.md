@@ -57,7 +57,9 @@ This repository is the company’s marketing and intake site, not a logistics di
 - Reduced-motion handling for the hero video.
 - Homepage hero video plays inline on mobile when reduced motion is not requested. The mobile hero fills the first view below the header, with compact transparent copy over the lower portion; the landscape video is cropped to fill portrait screens. Reduced-motion users see the poster instead.
 - Mobile navigation uses a sticky header with a branded animated menu toggle in place of the desktop links and early-access button. It opens a full-height, single-column menu below the header with large links, legal links, social icons, and an early-access CTA; it closes on selection, Escape, or an outside click.
-- The main footer and mobile menu footer link to the current Facebook, X, Instagram, and LinkedIn profiles from `diboruwa_stable`.
+- The main footer shows social icons below its link columns, and the mobile menu footer includes the same links plus privacy and terms. Profiles are sourced from `diboruwa_stable`.
+- The mobile site footer keeps the Explore/Company links, legal links, social icons, and Back to top; the duplicate “For delivery partners” callout remains desktop-only.
+- Metadata uses a site-wide title template with page-specific static or role-driven titles.
 - Responsive and accessibility QA across ten public routes at 320, 360, 390, 768, 1024, and 1440 CSS pixels:
   - Removed the forced 320px body minimum that caused horizontal scrolling on narrow screens.
   - Made skip-link targets focusable, expanded mobile navigation targets, and improved keyboard focus visibility.
