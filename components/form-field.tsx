@@ -37,7 +37,11 @@ export default function FormField({
         )}
       </label>
       {children}
-      {hint && <p className="form-field-hint">{hint}</p>}
+      {hint && (
+        <p className="form-field-hint" id={`${id}-hint`}>
+          {hint}
+        </p>
+      )}
     </div>
   );
 }

@@ -16,7 +16,7 @@ export default function WhoWeServePage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntroHero
           title="Hard-to-reach places still have everyday needs."
           summary="From clinic and aid supplies to public-service deliveries and neighborhood shop or restaurant orders, we're developing drone delivery for communities where ground routes are difficult."

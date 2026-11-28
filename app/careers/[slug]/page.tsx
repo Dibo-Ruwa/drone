@@ -43,7 +43,7 @@ export default async function CareerRolePage({ params }: CareerPageProps) {
   return (
     <>
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <section className="page-intro-section">
           <div className="page-width career-role-intro">
             <a className="career-back-link" href="/careers">

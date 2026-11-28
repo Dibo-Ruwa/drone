@@ -15,7 +15,7 @@ export default function CareersPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <section className="page-intro-section">
           <div className="page-width page-intro page-intro-grid careers-hero">
             <div className="page-intro-copy">

@@ -5,12 +5,12 @@ import { useEffect, useRef, useState } from "react";
 export default function HeroVideo() {
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [playbackFailed, setPlaybackFailed] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const preference = window.matchMedia(
-      "(min-width: 701px) and (prefers-reduced-motion: no-preference)",
+      "(prefers-reduced-motion: no-preference)",
     );
     const updateMotionPreference = () => {
       setMotionAllowed(preference.matches);

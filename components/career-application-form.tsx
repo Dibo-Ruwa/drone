@@ -337,6 +337,7 @@ export default function CareerApplicationForm({
           }
         >
           <input
+            aria-describedby="career-resume-link-hint"
             autoComplete="url"
             id="career-resume-link"
             maxLength={2048}

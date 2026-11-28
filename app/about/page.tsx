@@ -15,7 +15,7 @@ export default function AboutPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntroHero
           title="Our story began on the ground."
           summary="Diboruwa began with conventional ground delivery. Today, we're working toward new ways to connect hard-to-reach communities with essential deliveries."

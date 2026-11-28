@@ -16,7 +16,7 @@ export default function LegalPage({
   return (
     <>
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <section className="legal-page-section">
           <div className="page-width legal-page">
             <header className="legal-page-header">

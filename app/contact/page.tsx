@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntroHero
           title="Let's talk delivery."
           summary="For general questions, partnerships, media, or other inquiries, tell us what you would like to discuss. You do not need to provide a service area."

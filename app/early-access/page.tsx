@@ -14,7 +14,7 @@ export default function EarlyAccessPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntroHero
           title="Join the delivery waitlist."
           summary="We're hearing from communities, organizations, and local businesses with delivery needs, including in hard-to-reach places. Tell us who you are, where you work, and what needs to be delivered."

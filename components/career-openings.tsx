@@ -177,8 +177,8 @@ export default function CareerOpenings({ roles }: CareerOpeningsProps) {
         )}
       </aside>
 
-      <div className="career-results" aria-live="polite">
-        <p className="career-result-count">
+      <div className="career-results">
+        <p className="career-result-count" role="status">
           {filteredRoles.length}{" "}
           {filteredRoles.length === 1 ? "role" : "roles"} available
         </p>

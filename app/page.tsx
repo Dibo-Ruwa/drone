@@ -34,17 +34,19 @@ export default function HomePage() {
     <>
       <SiteHeader />
       <HomeScrollReveal />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <section className="hero" id="overview">
-          <Image
-            className="hero-background"
-            src="/hero-city-to-clinic-poster.jpg"
-            alt="Diboruwa drone in flight above a city at sunset"
-            fill
-            priority
-            sizes="100vw"
-          />
-          <HeroVideo />
+          <div className="hero-media">
+            <Image
+              className="hero-background"
+              src="/hero-city-to-clinic-poster.jpg"
+              alt="Diboruwa drone in flight above a city at sunset"
+              fill
+              priority
+              sizes="100vw"
+            />
+            <HeroVideo />
+          </div>
           <svg
             className="hero-route-lines"
             viewBox="0 0 1440 800"

@@ -55,6 +55,13 @@ This repository is the company’s marketing and intake site, not a logistics di
 - Reference review: [Terra Industries' Privacy Notice](https://www.terraindustries.co/privacy-policy), [Zipline's Privacy Policy](https://www.zipline.com/privacy-policy), and [Zipline's Terms of Service](https://www.zipline.com/terms-of-service) informed the topics covered; the wording is original. A public general Terms page for Terra Industries was not located.
 - Local media/assets for logo, hero poster/video, and drone illustrations.
 - Reduced-motion handling for the hero video.
+- Homepage hero video plays inline on mobile when reduced motion is not requested. The mobile hero fills the first view below the header, with compact transparent copy over the lower portion; the landscape video is cropped to fill portrait screens. Reduced-motion users see the poster instead.
+- Mobile navigation uses a sticky header with a branded animated menu toggle in place of the desktop links and early-access button. It opens a full-height, single-column menu below the header with large links, legal links, social icons, and an early-access CTA; it closes on selection, Escape, or an outside click.
+- The main footer and mobile menu footer link to the current Facebook, X, Instagram, and LinkedIn profiles from `diboruwa_stable`.
+- Responsive and accessibility QA across ten public routes at 320, 360, 390, 768, 1024, and 1440 CSS pixels:
+  - Removed the forced 320px body minimum that caused horizontal scrolling on narrow screens.
+  - Made skip-link targets focusable, expanded mobile navigation targets, and improved keyboard focus visibility.
+  - Associated the resume hint with its input, limited career-filter announcements to the changing result count, and improved contrast for muted text.
 - Production build configuration for standalone Next.js file tracing.
 
 ### Partially Implemented
@@ -125,7 +132,8 @@ Last checked: 2026-11-28
 - Local browser check: `/privacy` returned HTTP 200 with CSP and HSTS headers; browser reload had no console or page errors.
 - Honeypot probes to both submission APIs returned the expected HTTP 400 before persistence or email.
 - Security hardening and handoff commits are pushed to `Dibo-Ruwa/drone/main` (latest `64f3f68`). The former `Dibo-Ruwa/diboruwa/main` is preserved on `backup-before-drone-replacement-2026-11-28`. Vercel project `rebrand` still needs its Git connection switched to `Dibo-Ruwa/drone`; deployment status has not been verified.
-- `npm run build`: Passed on commit `eeecdb3` in an isolated worktree to avoid the active development server's `.next` directory; the previous `.next/trace` `EPERM` did not recur.
+- Latest `npm run build`: Passed after stopping the project development server and clearing stale generated `.next` output; compilation, type validation, and generation of 21 static pages completed.
+- Browser QA: No horizontal overflow on ten routes at six viewport widths; every route has one main landmark and one h1, visible images have alt attributes, and visible form controls have labels. Verified keyboard skip navigation, career country selection, resume-hint association, and career result announcements.
 - `npm run lint`: Existing script uses `next lint`, which is deprecated and prompted for interactive ESLint setup. No project ESLint configuration was completed; lint validation remains pending.
 - Automated tests: No project test files or test script are present.
 - Repository: This local worktree originated from `Dibo-Ruwa/drone`; local `main` tracks `origin/main` on `Dibo-Ruwa/drone`. The `diboruwa` remote remains configured for the previous Vercel-connected repository.
@@ -188,7 +196,7 @@ No further image request is currently pending.
 
 - [ ] Configure production environment variables, including `MONGO_URI`, `DB_NAME`, `ZEPTOMAIL_API_KEY`, `EMAIL_FROM`, and `LEAD_NOTIFICATION_TO`; set `RATE_LIMIT_SECRET` if a separate signing secret is desired.
 - [ ] Run end-to-end tests against production-like infrastructure.
-- [ ] Complete accessibility and mobile QA.
+- [x] Complete accessibility and mobile QA.
 - [ ] Complete SEO and analytics setup.
 - [ ] Document deployment and rollback procedures.
 

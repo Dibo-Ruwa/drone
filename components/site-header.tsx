@@ -1,4 +1,5 @@
 import Image from "next/image";
+import MobileMenu from "./mobile-menu";
 
 export default function SiteHeader() {
   return (
@@ -26,6 +27,7 @@ export default function SiteHeader() {
           <a className="button button-small" href="/early-access">
             Get early access <span aria-hidden="true">↗</span>
           </a>
+          <MobileMenu />
         </div>
       </header>
     </>

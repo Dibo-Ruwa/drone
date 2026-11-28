@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SocialLinks from "./social-links";
 
 export default function SiteFooter() {
   return (
@@ -11,6 +12,10 @@ export default function SiteFooter() {
           <p>
             Delivery for communities, organizations, and local businesses.
           </p>
+          <div className="footer-social">
+            <h2>Follow us</h2>
+            <SocialLinks className="footer-social-links" />
+          </div>
         </div>
         <div className="footer-column">
           <h2>Explore</h2>
