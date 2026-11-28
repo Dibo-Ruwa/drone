@@ -1864,7 +1864,8 @@ h2 {
   }
 
   .footer-back-top {
-    font-size: 9px;
+    min-height: 44px;
+    font-size: 10px;
   }
 
   .footer-bottom-inner {
