@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Diboruwa Drone Delivery",
   },
   description:
-    "Diboruwa is developing inclusive drone delivery for communities, organizations, and local businesses, including hard-to-reach places.",
+    "Diboruwa's drone delivery is designed to serve communities, organizations, and local businesses in hard-to-reach places—from clinics and aid groups to shops and restaurants.",
   icons: {
     icon: "/favicon.ico",
   },

@@ -23,9 +23,9 @@ export default function CareersPage() {
                 Help write the next chapter of delivery.
               </h1>
               <p className="page-summary">
-                We started on the ground. Now we&apos;re developing drone
-                delivery for communities and organizations where the journey
-                is difficult. Bring your skills, your questions, and your
+                We started on the ground. Today, we focus on drone delivery
+                for communities and organizations where the journey is
+                difficult. Bring your skills, your questions, and your
                 imagination—we have important work ahead.
               </p>
               <div className="careers-hero-actions">

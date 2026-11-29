@@ -9,7 +9,7 @@ import { audiences } from "@/lib/audiences";
 export const metadata: Metadata = {
   title: "Who We Serve",
   description:
-    "Diboruwa is developing drone delivery for hard-to-reach communities and the people and businesses serving them, from clinics and aid groups to shops and restaurants.",
+    "Diboruwa's drone delivery is designed for hard-to-reach communities and the people and businesses serving them, from clinics and aid groups to shops and restaurants.",
 };
 
 export default function WhoWeServePage() {
@@ -19,7 +19,7 @@ export default function WhoWeServePage() {
       <main id="main-content" tabIndex={-1}>
         <PageIntroHero
           title="Hard-to-reach places still have everyday needs."
-          summary="From clinic and aid supplies to public-service deliveries and neighborhood shop or restaurant orders, we're developing drone delivery for communities where ground routes are difficult."
+          summary="From clinic and aid supplies to public-service deliveries and neighborhood shop or restaurant orders, Diboruwa's drone delivery is designed for communities where ground routes are difficult."
           imageSrc="/who-we-serve-hero.jpg"
           imageAlt="Community members and delivery partners in a hard-to-reach area"
           actionHref="/early-access"
