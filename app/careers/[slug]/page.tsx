@@ -108,11 +108,10 @@ export default async function CareerRolePage({ params }: CareerPageProps) {
             <section className="career-detail-section">
               <h2>Building with purpose</h2>
               <p>
-                Diboruwa is developing drone delivery systems with a focus on
-                practical engineering, careful testing, and responsible
-                operations. Our engineering and pilot teams learn together,
-                using evidence from each stage of development to make better
-                decisions about what comes next.
+                Diboruwa&apos;s drone delivery systems prioritize practical
+                engineering, careful testing, and responsible operations. Our
+                engineering and pilot teams learn together, using evidence
+                from each stage to make better decisions about what comes next.
               </p>
             </section>
           </div>

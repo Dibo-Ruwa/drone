@@ -74,7 +74,7 @@ export default function HomePage() {
                 <span>reaches further.</span>
               </h1>
               <p className="hero-description">
-                We&apos;re developing drone delivery for communities,
+                Diboruwa&apos;s drone delivery is designed for communities,
                 organizations, and local businesses, including places where
                 everyday routes are difficult.
               </p>
@@ -243,8 +243,8 @@ export default function HomePage() {
                 </h2>
               </div>
               <p>
-                We&apos;re developing drone delivery. Here&apos;s what an
-                early-access conversation can—and can&apos;t—mean today.
+                Here&apos;s what an early-access conversation can—and
+                can&apos;t—mean today.
               </p>
             </div>
 
