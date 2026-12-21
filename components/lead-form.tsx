@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   organizationTypes,
   type LeadFormType,
@@ -54,6 +55,86 @@ function measureSignup(waitlist: boolean, status: number, consent: boolean) {
   }
 }
 
+const preferenceKey = "diboruwa:meta:v1";
+
+function readPreference() {
+  try {
+    const value = localStorage.getItem(preferenceKey);
+    return value === "accept" || value === "reject" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function CookiePreferences({ inline = false }: { inline?: boolean }) {
+  const [choice, setChoice] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const sync = () => setChoice(readPreference());
+    sync();
+    setReady(true);
+    window.addEventListener("storage", sync);
+    window.addEventListener("pageshow", sync);
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("pageshow", sync);
+    };
+  }, []);
+
+  function choose(value: "accept" | "reject") {
+    try {
+      localStorage.setItem(preferenceKey, value);
+      setChoice(value);
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    }
+    if (value === "reject") {
+      const host = window as Window & { fbq?: (...args: string[]) => void };
+      host.fbq?.("consent", "revoke");
+      for (const key of ["_fbp", "_fbc"]) {
+        for (const domain of ["", "; Domain=diboruwa.com"]) {
+          document.cookie = key + "=; Max-Age=0; Path=/" + domain;
+        }
+      }
+    }
+  }
+
+  if (!ready || (!inline && choice)) return null;
+  const panel = (
+    <aside aria-label="Advertising cookies" style={{
+      ...(!inline && { position: "fixed" as const, bottom: 12, left: 12,
+        width: "min(410px, calc(100vw - 24px))", zIndex: 10000,
+        boxShadow: "0 6px 32px #002c2330", maxHeight: "55vh", overflow: "auto" }),
+      background: "#fff", color: "#123d34", border: "1px solid #ccdcd5",
+      borderRadius: 16, padding: 18, fontSize: 15, lineHeight: 1.5
+    }}>
+      <strong>Advertising cookies</strong>
+      {inline ? (
+        <div role="status">Current choice: {choice === "accept" ? "Accepted" :
+          choice === "reject" ? "Rejected" : "Off by default"}</div>
+      ) : (
+        <div>Diboruwa uses optional Meta Pixel cookies to see which ads lead to
+          waitlist signups. You can join either way.{" "}
+          <a style={{ textDecoration: "underline" }} href="/privacy#cookies">Privacy and settings</a>
+        </div>
+      )}
+      <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
+        {(["reject", "accept"] as const).map(value => (
+          <button type="button" key={value} onClick={() => choose(value)}
+            style={{ flex: 1, background: "#095747", color: "white", cursor: "pointer",
+              padding: "11px 6px", borderRadius: 8, border: 0, fontWeight: 600 }}>
+            {value === "accept" ? "Accept" : "Reject"}
+          </button>
+        ))}
+      </div>
+      {failed && <div role="alert">Your browser could not save this choice. Check site storage settings.</div>}
+    </aside>
+  );
+  return inline ? panel : createPortal(panel, document.body);
+}
+
 export default function LeadForm({ formType }: LeadFormProps) {
   const isWaitlist = formType === "waitlist";
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -102,7 +183,7 @@ export default function LeadForm({ formType }: LeadFormProps) {
         throw new Error(errorMessage);
       }
 
-      measureSignup(isWaitlist, response.status, formData.has("metaConsent"));
+      measureSignup(isWaitlist, response.status, readPreference() === "accept");
       const message =
         isRecord(result) && typeof result.message === "string"
           ? result.message
@@ -130,6 +211,8 @@ export default function LeadForm({ formType }: LeadFormProps) {
   }
 
   return (
+    <>
+    {isWaitlist && <CookiePreferences />}
     <form className="lead-form" onSubmit={handleSubmit}>
       <div aria-hidden="true" className="form-trap">
         <label htmlFor={`${formType}-company-website`}>Website</label>
@@ -253,15 +336,6 @@ export default function LeadForm({ formType }: LeadFormProps) {
         )}
       </div>
 
-      {isWaitlist && (
-        <label className="form-privacy-note">
-          <input type="checkbox" name="metaConsent" disabled={isSubmitting}
-            style={{ width: "auto", height: "auto" }} />{" "}
-          Optional: Allow Meta Pixel to use cookies and share my signup event
-          and browser information with Meta to measure ad performance.
-          I can join without agreeing.
-        </label>
-      )}
       <p className="form-privacy-note">
         We&apos;ll use your details to respond to your{" "}
         {isWaitlist ? "early-access request" : "message"}. Read our{" "}
@@ -288,5 +362,6 @@ export default function LeadForm({ formType }: LeadFormProps) {
         </p>
       )}
     </form>
+    </>
   );
 }
