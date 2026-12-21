@@ -116,16 +116,20 @@ export function CookiePreferences({ inline = false }: { inline?: boolean }) {
       padding: "16px clamp(16px, 2vw, 26px)", fontSize: 15, lineHeight: 1.5
     }}>
       <div style={{ flex: "1 1 440px", minWidth: 0 }}>
-        <strong style={{ fontSize: 17 }}>{inline ? "Advertising cookies" : "Your cookie choices"}</strong>
+        <strong style={{ fontSize: 17 }}>{inline ? "Advertising cookies" : "We value your privacy"}</strong>
         {inline ? (
           <div role="status">Current choice: {choice === "accept" ? "Accepted" :
             choice === "reject" ? "Rejected" : "Off by default"}</div>
         ) : (
           <div style={{ marginTop: 4 }}>
-            We store your cookie preferences on this device. With your permission,
-            we use optional advertising cookies to see which ads lead to signups.{" "}
+            We remember your preferences on this device. With your permission,
+            Diboruwa uses optional Meta Pixel cookies to see which ads lead to
+            signups. You can change your choice at any time.{" "}
             <a style={{ color: "inherit", textDecoration: "underline" }} href="/privacy#cookies">
-              Cookie settings and Meta Pixel details
+              Manage preferences
+            </a>{" · "}
+            <a style={{ color: "inherit", textDecoration: "underline" }} href="/privacy">
+              Privacy Policy
             </a>
           </div>
         )}
@@ -133,10 +137,11 @@ export function CookiePreferences({ inline = false }: { inline?: boolean }) {
       <div style={{ display: "flex", flex: "1 1 275px", flexWrap: "wrap", gap: 10 }}>
         {(["reject", "accept"] as const).map(value => (
           <button type="button" key={value} onClick={() => choose(value)}
-            style={{ flex: "1 1 118px", background: "#095747", color: "white", cursor: "pointer",
+            style={{ flex: "1 1 126px", background: "#095747", color: "white", cursor: "pointer",
               minHeight: 44, padding: "10px 6px", borderRadius: 9, border: 0,
               fontSize: 14, fontWeight: 600 }}>
-            {value === "accept" ? "Accept all" : "Reject all"}
+            {inline ? (value === "accept" ? "Accept" : "Reject") :
+              (value === "accept" ? "Accept all" : "Necessary only")}
           </button>
         ))}
       </div>
