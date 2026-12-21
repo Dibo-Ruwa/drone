@@ -179,9 +179,15 @@ export default function PrivacyPage() {
 
       <h2>7. Cookies and security</h2>
       <p>
-        Our current marketing website code has no analytics or advertising
-        tracking technology configured. Websites, apps, or service systems
-        may use essential cookies, similar technologies, or technical logs to
+        If you opt in when joining the waitlist, we load Meta Pixel after
+        your request is saved. Meta may use cookies and receive the registration
+        event, page URL, IP address and browser identifiers to attribute signups
+        to ads. We do not include your form answers in the event. Leave the box
+        unchecked to join without this tracking. You can clear cookies in your
+        browser and manage ad preferences through Meta.
+      </p>
+      <p>
+        Websites, apps, or service systems may use essential cookies, similar technologies, or technical logs to
         maintain sessions, deliver services, measure performance, and protect
         systems. Where a feature uses optional tracking, we will provide any
         notice or choices required by law.
