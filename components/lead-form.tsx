@@ -24,7 +24,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function measureSignup(waitlist: boolean, status: number, consent: boolean) {
   if (!waitlist || status !== 201 || !consent ||
       window.location.hostname !== "www.diboruwa.com") return;
-  const id = "445494902717105";
+  const id = "1978120556505083";
   type Pixel = ((...args: unknown[]) => void) & {
     queue: unknown[][];
     callMethod?: (...args: unknown[]) => void;
