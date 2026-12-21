@@ -103,29 +103,40 @@ export function CookiePreferences({ inline = false }: { inline?: boolean }) {
 
   if (!ready || (!inline && choice)) return null;
   const panel = (
-    <aside aria-label="Advertising cookies" style={{
-      ...(!inline && { position: "fixed" as const, bottom: 12, left: 12,
-        width: "min(410px, calc(100vw - 24px))", zIndex: 10000,
-        boxShadow: "0 6px 32px #002c2330", maxHeight: "55vh", overflow: "auto" }),
-      background: "#fff", color: "#123d34", border: "1px solid #ccdcd5",
-      borderRadius: 16, padding: 18, fontSize: 15, lineHeight: 1.5
+    <aside aria-label="Cookie preferences" style={{
+      ...(!inline && {
+        position: "fixed" as const, bottom: "max(12px, env(safe-area-inset-bottom))",
+        left: 0, right: 0, margin: "0 auto", width: "min(1120px, calc(100% - 24px))",
+        zIndex: 10000, boxShadow: "0 6px 32px #002c2330",
+        maxHeight: "55vh", overflow: "auto"
+      }),
+      boxSizing: "border-box", display: "flex", flexWrap: "wrap",
+      alignItems: "center", gap: "14px 28px", background: "#fff",
+      color: "#123d34", border: "1px solid #ccdcd5", borderRadius: 16,
+      padding: "16px clamp(16px, 2vw, 26px)", fontSize: 15, lineHeight: 1.5
     }}>
-      <strong>Advertising cookies</strong>
-      {inline ? (
-        <div role="status">Current choice: {choice === "accept" ? "Accepted" :
-          choice === "reject" ? "Rejected" : "Off by default"}</div>
-      ) : (
-        <div>Diboruwa uses optional Meta Pixel cookies to see which ads lead to
-          waitlist signups. You can join either way.{" "}
-          <a style={{ textDecoration: "underline" }} href="/privacy#cookies">Privacy and settings</a>
-        </div>
-      )}
-      <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
+      <div style={{ flex: "1 1 440px", minWidth: 0 }}>
+        <strong style={{ fontSize: 17 }}>{inline ? "Advertising cookies" : "Your cookie choices"}</strong>
+        {inline ? (
+          <div role="status">Current choice: {choice === "accept" ? "Accepted" :
+            choice === "reject" ? "Rejected" : "Off by default"}</div>
+        ) : (
+          <div style={{ marginTop: 4 }}>
+            We store your cookie preferences on this device. With your permission,
+            we use optional advertising cookies to see which ads lead to signups.{" "}
+            <a style={{ color: "inherit", textDecoration: "underline" }} href="/privacy#cookies">
+              Cookie settings and Meta Pixel details
+            </a>
+          </div>
+        )}
+      </div>
+      <div style={{ display: "flex", flex: "1 1 275px", flexWrap: "wrap", gap: 10 }}>
         {(["reject", "accept"] as const).map(value => (
           <button type="button" key={value} onClick={() => choose(value)}
-            style={{ flex: 1, background: "#095747", color: "white", cursor: "pointer",
-              padding: "11px 6px", borderRadius: 8, border: 0, fontWeight: 600 }}>
-            {value === "accept" ? "Accept" : "Reject"}
+            style={{ flex: "1 1 118px", background: "#095747", color: "white", cursor: "pointer",
+              minHeight: 44, padding: "10px 6px", borderRadius: 9, border: 0,
+              fontSize: 14, fontWeight: 600 }}>
+            {value === "accept" ? "Accept all" : "Reject all"}
           </button>
         ))}
       </div>
