@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   organizationTypes,
+  referralSources,
   type LeadFormType,
 } from "@/lib/lead-types";
 import FormField from "@/components/form-field";
@@ -169,6 +170,7 @@ export default function LeadForm({ formType }: LeadFormProps) {
       organizationType: String(formData.get("organizationType") ?? ""),
       service: String(formData.get("service") ?? ""),
       serviceLocation: String(formData.get("serviceLocation") ?? ""),
+      ...(isWaitlist && { referralSource: String(formData.get("referralSource") ?? "") }),
       message: String(formData.get("message") ?? ""),
       companyWebsite: String(formData.get("companyWebsite") ?? ""),
     };
@@ -323,6 +325,18 @@ export default function LeadForm({ formType }: LeadFormProps) {
                 placeholder="Town, district, or region"
                 required
               />
+            </FormField>
+            <FormField
+              id="waitlist-source"
+              label="How did you hear about us? (optional)"
+              wide
+            >
+              <select id="waitlist-source" name="referralSource" defaultValue="">
+                <option value="">Select a source</option>
+                {referralSources.map(({ value, label }) => (
+                  <option key={value} value={value}>{label}</option>
+                ))}
+              </select>
             </FormField>
             <FormField
               id="waitlist-message"
