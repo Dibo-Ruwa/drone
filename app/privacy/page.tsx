@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CookiePreferences } from "@/components/lead-form";
 import LegalPage from "@/components/legal-page";
 
 export const metadata: Metadata = {
@@ -177,15 +178,19 @@ export default function PrivacyPage() {
         data-protection law for international transfers.
       </p>
 
-      <h2>7. Cookies and security</h2>
+      <h2 id="cookies">7. Cookies and security</h2>
       <p>
-        If you opt in when joining the waitlist, we load Meta Pixel after
-        your request is saved. Meta may use cookies and receive the registration
-        event, page URL, IP address and browser identifiers to attribute signups
-        to ads. We do not include your form answers in the event. Leave the box
-        unchecked to join without this tracking. You can clear cookies in your
-        browser and manage ad preferences through Meta.
+        You can join the waitlist without advertising cookies. If you accept,
+        Diboruwa loads Meta Pixel only after we save your signup. Meta may use
+        cookies and receive the registration event, page URL, IP address and
+        browser identifiers to measure which ads led to signups. We do not
+        include your form answers in the event.
       </p>
+      <p>
+        We save your choice in this browser. Select Reject below to withdraw
+        consent for future signups. Clearing site data resets your choice.
+      </p>
+      <CookiePreferences inline />
       <p>
         Websites, apps, or service systems may use essential cookies, similar technologies, or technical logs to
         maintain sessions, deliver services, measure performance, and protect
