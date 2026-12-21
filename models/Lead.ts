@@ -2,6 +2,7 @@ import { model, models, Schema } from "mongoose";
 import {
   leadFormTypes,
   organizationTypes,
+  referralSources,
   type LeadSubmission,
 } from "@/lib/lead-types";
 
@@ -57,6 +58,10 @@ const leadSchema = new Schema<LeadRecord>(
       type: String,
       trim: true,
       maxlength: 2000,
+    },
+    referralSource: {
+      type: String,
+      enum: referralSources.map((option) => option.value),
     },
     message: {
       type: String,

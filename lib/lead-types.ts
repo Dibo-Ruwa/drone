@@ -12,6 +12,17 @@ export const organizationTypes = [
 
 export type OrganizationType = (typeof organizationTypes)[number]["value"];
 
+export const referralSources = [
+  { value: "facebook", label: "Facebook" },
+  { value: "instagram", label: "Instagram" },
+  { value: "linkedin", label: "LinkedIn" },
+  { value: "whatsapp", label: "WhatsApp" },
+  { value: "search", label: "Google or another search engine" },
+  { value: "referral", label: "A friend, colleague or partner" },
+  { value: "event", label: "An event or conference" },
+  { value: "other", label: "Other" },
+] as const;
+
 export type LeadSubmission = {
   formType: LeadFormType;
   name: string;
@@ -21,5 +32,6 @@ export type LeadSubmission = {
   service?: string;
   serviceLocation?: string;
   deliveryNeed?: string;
+  referralSource?: (typeof referralSources)[number]["value"];
   message?: string;
 };
