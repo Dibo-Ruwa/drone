@@ -20,6 +20,40 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+// Only load Meta after a consenting visitor's waitlist entry is saved.
+function measureSignup(waitlist: boolean, status: number, consent: boolean) {
+  if (!waitlist || status !== 201 || !consent ||
+      window.location.hostname !== "www.diboruwa.com") return;
+  const id = "445494902717105";
+  type Pixel = ((...args: unknown[]) => void) & {
+    queue: unknown[][];
+    callMethod?: (...args: unknown[]) => void;
+    loaded: boolean;
+    version: string;
+    push?: Pixel;
+  };
+  const host = window as Window & { fbq?: Pixel; _fbq?: Pixel };
+  try {
+    if (!host.fbq) {
+      const pixel: Pixel = Object.assign(function (...args: unknown[]) {
+        if (pixel.callMethod) pixel.callMethod(...args);
+        else pixel.queue.push(args);
+      }, { queue: [] as unknown[][], loaded: true, version: "2.0" });
+      pixel.push = pixel;
+      host.fbq = host._fbq = pixel;
+      pixel("set", "autoConfig", false, id);
+      pixel("init", id);
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(script);
+    }
+    host.fbq("trackSingle", id, "CompleteRegistration");
+  } catch {
+    // Tracking failures must never turn a saved signup into an error.
+  }
+}
+
 export default function LeadForm({ formType }: LeadFormProps) {
   const isWaitlist = formType === "waitlist";
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -68,6 +102,7 @@ export default function LeadForm({ formType }: LeadFormProps) {
         throw new Error(errorMessage);
       }
 
+      measureSignup(isWaitlist, response.status, formData.has("metaConsent"));
       const message =
         isRecord(result) && typeof result.message === "string"
           ? result.message
@@ -218,6 +253,15 @@ export default function LeadForm({ formType }: LeadFormProps) {
         )}
       </div>
 
+      {isWaitlist && (
+        <label className="form-privacy-note">
+          <input type="checkbox" name="metaConsent" disabled={isSubmitting}
+            style={{ width: "auto", height: "auto" }} />{" "}
+          Optional: Allow Meta Pixel to use cookies and share my signup event
+          and browser information with Meta to measure ad performance.
+          I can join without agreeing.
+        </label>
+      )}
       <p className="form-privacy-note">
         We&apos;ll use your details to respond to your{" "}
         {isWaitlist ? "early-access request" : "message"}. Read our{" "}
