@@ -3,6 +3,7 @@ import { connectToDatabase } from "@/lib/mongodb";
 import {
   leadFormTypes,
   organizationTypes,
+  referralSources,
   type LeadFormType,
   type LeadSubmission,
   type OrganizationType,
@@ -138,6 +139,12 @@ export async function POST(request: Request) {
     }
   }
 
+  const source = formType === "waitlist" ? data.referralSource : undefined;
+  const referralSource = referralSources.find(({ value }) => value === source)?.value;
+  if (source !== undefined && source !== "" && !referralSource) {
+    fieldErrors.referralSource = "Choose a listed source or leave it blank.";
+  }
+
   if (Object.keys(fieldErrors).length > 0) {
     return NextResponse.json(
       { error: "Please check the highlighted information.", fieldErrors },
@@ -153,6 +160,7 @@ export async function POST(request: Request) {
     ...(organizationType ? { organizationType } : {}),
     ...(service ? { service } : {}),
     ...(serviceLocation ? { serviceLocation } : {}),
+    ...(referralSource ? { referralSource } : {}),
     ...(message ? { message } : {}),
   };
 
