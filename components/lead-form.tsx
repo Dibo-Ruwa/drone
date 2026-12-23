@@ -250,7 +250,7 @@ export default function LeadForm({ formType }: LeadFormProps) {
             required
           />
         </FormField>
-        <FormField id={`${formType}-email`} label="Work email" required>
+        <FormField id={`${formType}-email`} label={isWaitlist ? "Email address" : "Work email"} required>
           <input
             autoComplete="email"
             id={`${formType}-email`}
@@ -299,7 +299,7 @@ export default function LeadForm({ formType }: LeadFormProps) {
             </FormField>
             <FormField
               id="waitlist-service"
-              label="What delivery service do you provide or operate?"
+              label="What do you need delivered?"
               required
               wide
             >
@@ -307,13 +307,13 @@ export default function LeadForm({ formType }: LeadFormProps) {
                 id="waitlist-service"
                 maxLength={200}
                 name="service"
-                placeholder="e.g. local parcel delivery or medical logistics"
+                placeholder="e.g. medicines, vaccines, lab samples or food"
                 required
               />
             </FormField>
             <FormField
               id="waitlist-service-location"
-              label="Where does your service operate?"
+              label="Where do you need deliveries?"
               required
               wide
             >
@@ -322,7 +322,7 @@ export default function LeadForm({ formType }: LeadFormProps) {
                 id="waitlist-service-location"
                 maxLength={200}
                 name="serviceLocation"
-                placeholder="Town, district, or region"
+                placeholder="e.g. Kano, nearby towns or rural communities"
                 required
               />
             </FormField>
@@ -340,7 +340,7 @@ export default function LeadForm({ formType }: LeadFormProps) {
             </FormField>
             <FormField
               id="waitlist-message"
-              label="Anything else you'd like us to know? (optional)"
+              label="Additional details (optional)"
               wide
             >
               <textarea
