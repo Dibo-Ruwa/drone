@@ -4,12 +4,14 @@ import SiteHeader from "@/components/site-header";
 
 type LegalPageProps = {
   title: string;
+  lastUpdated?: string;
   summary: string;
   children: ReactNode;
 };
 
 export default function LegalPage({
   title,
+  lastUpdated = "November 28, 2026",
   summary,
   children,
 }: LegalPageProps) {
@@ -23,7 +25,7 @@ export default function LegalPage({
               <h1 id="legal-page-title">{title}</h1>
               <p className="legal-page-summary">{summary}</p>
               <p className="legal-page-updated">
-                Last updated: November 28, 2026
+                Last updated: {lastUpdated}
               </p>
             </header>
             <article aria-labelledby="legal-page-title" className="legal-document">

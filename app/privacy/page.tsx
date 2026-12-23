@@ -12,6 +12,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
+      lastUpdated="December 23, 2026"
       summary="How Diboruwa Home Services handles personal information across Diboruwa’s delivery and logistics services, drone-enabled operations, website, and business activities."
     >
       <h2>1. Who we are and what this policy covers</h2>
@@ -191,6 +192,14 @@ export default function PrivacyPage() {
         consent for future signups. Clearing site data resets your choice.
       </p>
       <CookiePreferences inline />
+      <p>
+        We also use Vercel Web Analytics to understand website traffic, such
+        as pages visited, referring websites, campaign parameters and general
+        device or browser information. Vercel Web Analytics uses anonymized
+        data and does not use cookies. This website measurement is separate
+        from optional Meta advertising cookies; we do not send form answers
+        to Vercel Web Analytics.
+      </p>
       <p>
         Websites, apps, or service systems may use essential cookies, similar technologies, or technical logs to
         maintain sessions, deliver services, measure performance, and protect
