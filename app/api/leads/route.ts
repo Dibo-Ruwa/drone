@@ -109,13 +109,13 @@ export async function POST(request: Request) {
   );
   const service = readText(
     "service",
-    "Delivery service",
+    formType === "waitlist" ? "Delivery needs" : "Delivery service",
     200,
     formType === "waitlist",
   );
   const serviceLocation = readText(
     "serviceLocation",
-    "Operating area",
+    formType === "waitlist" ? "Delivery location" : "Operating area",
     200,
     formType === "waitlist",
   );
