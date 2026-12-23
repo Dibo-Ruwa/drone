@@ -16,21 +16,19 @@ export default function EarlyAccessPage() {
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <PageIntroHero
-          title="Join the delivery waitlist."
-          summary="We're hearing from communities, organizations, and local businesses with delivery needs, including in hard-to-reach places. Tell us who you are, where you work, and what needs to be delivered."
+          title="Get early access to drone delivery."
+          summary="Tell us what you need delivered and where. Join the Diboruwa waitlist for clinics, humanitarian teams, public agencies and local businesses."
           imageSrc="/early-access-diboruwa.jpg"
           imageAlt="Drone delivery opportunity for a community and local organization"
         />
 
         <section className="page-width lead-layout">
           <aside className="lead-aside">
-            <h2>What to share</h2>
+            <h2>Who can join?</h2>
             <p>
-              Use this form if your organization provides or operates a service
-              and is interested in exploring drone delivery. Tell us what your
-              service does, where it operates, and any useful context. Submitting
-              this form is an expression of interest, not a confirmation of
-              service availability.
+              If your organization needs deliveries, especially to hard-to-reach
+              locations, we would like to hear from you. Joining the waitlist
+              expresses interest and does not confirm service availability.
             </p>
             <ul>
               <li>Healthcare providers, clinics, and health teams</li>
